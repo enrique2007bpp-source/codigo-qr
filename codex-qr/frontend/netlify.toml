@@ -1,0 +1,23 @@
+[build]
+publish = "."
+
+# Replace this URL with your real Railway backend domain after Railway deploys.
+[[redirects]]
+from = "/api/*"
+to = "https://your-railway-backend.up.railway.app/api/:splat"
+status = 200
+force = true
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+[[headers]]
+for = "/*"
+  [headers.values]
+  X-Content-Type-Options = "nosniff"
+  X-Frame-Options = "DENY"
+  Referrer-Policy = "no-referrer"
+  Permissions-Policy = "camera=(self), geolocation=(), microphone=()"
+  Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self'; media-src 'self' blob:;"
