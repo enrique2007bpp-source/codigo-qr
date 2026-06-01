@@ -15,4 +15,4 @@ RUN mkdir -p /app/logs && chown -R app:app /app
 USER app
 
 EXPOSE 8000
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4", "--timeout", "30", "wsgi:app"]
+CMD gunicorn --bind 0.0.0.0:${PORT:-8000} --workers 2 --threads 4 --timeout 30 wsgi:app
